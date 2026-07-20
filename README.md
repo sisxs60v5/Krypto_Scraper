@@ -1,6 +1,6 @@
 # Krypto_Scraper
 ## Hello 👋 !
-#### This is a crypto scraper that outputs the results in the form of a CSV file.
+This is a crypto scraper that outputs the results in the form of a CSV file.
 ## Requirements ❗:
 You should install: requests, pandas, and urllib3
 ## Who did I test this on?
