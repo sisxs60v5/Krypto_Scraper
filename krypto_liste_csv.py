@@ -22,27 +22,27 @@ session.mount("https://", adapter)
 try:
 	response = session.get(url, headers=headers, timeout=10)
 	print("Status:", response.status_code)
-	print("Länge:", len(response.text))
+	print("Length:", len(response.text))
 	if response.status_code == 200:
-	   	print("Erfolgreich!")
+	   	print("Successful!")
 	   	daten = response.json()
 	   	krypto_liste = []
 	   	for krypto in daten:
 	   	   krypto_liste.append({
 	   	   'Name': krypto['name'],
-	   	   'Preis (USD)': krypto['current_price'],
+	   	   'Price (USD)': krypto['current_price'],
 	   	   'Market Cap': krypto['market_cap'],
-	   	   'Änderung 24h (%)': krypto['price_change_percentage_24h']
+	   	   'Change 24h (%)': krypto['price_change_percentage_24h']
 	   	   })
 	   	   if krypto_liste:
 	   	   		df = pd.DataFrame(krypto_liste)
-	   	   		df = df.sort_values(by='Preis (USD)', ascending=False)
+	   	   		df = df.sort_values(by='Price (USD)', ascending=False)
 	   	   		df.to_csv('krypto_preise.csv', index=False, sep=';', encoding='utf-8-sig')
-	   	   		print("Erfolgreich! Die Datei 'krypto_preise.csv' wurde gespeichert.")
+	   	   		print("Successful! The file 'krypto_preise.csv' has been saved.")
 	   	   		print(df)
 	   	   else:
-	   	   		print("Es wurden keine Produkte gefunden")
+	   	   		print("No products were found.")
 	else:
-		print(f"Fehler: {response.status_code}")
+		print(f"Error: {response.status_code}")
 except Exception as e:
-	print("Fehler:", str(e))
+	print("Error:", str(e))
